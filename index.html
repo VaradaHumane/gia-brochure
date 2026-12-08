@@ -185,6 +185,34 @@
       white-space: nowrap;
     }
 
+    .query-section {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-query {
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-query:hover {
+      background-color: #DCEAF6;
+      border-color: var(--primary);
+    }
+
+    .query-emails {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
     .preview-section {
       display: none;
       margin-top: 28px;
@@ -248,6 +276,10 @@
         flex: initial;
       }
 
+      .query-section {
+        margin-top: 22px;
+      }
+
       .preview-section {
         display: block;
       }
@@ -283,6 +315,17 @@
         </a>
         <span class="file-size" aria-label="File size 4.6 megabytes">4.6 MB</span>
       </div>
+    </div>
+
+    <div class="query-section">
+      <a class="btn btn-query" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40giabharat.com%2Cinfo%40giaet.com&amp;su=Query%20%E2%80%93%20GIA%20Clecim%20Press%20Brochure" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+        For any queries
+      </a>
+      <p class="query-emails">info@giabharat.com &middot; info@giaet.com</p>
     </div>
 
     <section class="preview-section" aria-label="Document Preview">
