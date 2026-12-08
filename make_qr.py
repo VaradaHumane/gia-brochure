@@ -141,11 +141,11 @@ def draw_poster_shapes(width: int, height: int) -> tuple[Image.Image, tuple[int,
         fill=WHITE,
     )
 
-    # Bottom rounded blue "Scan me!" rectangle
-    pill_w = 1540 * scale
-    pill_h = 430 * scale
+    # Bottom rounded blue label rectangle
+    pill_w = 1820 * scale
+    pill_h = 460 * scale
     pill_left = cx - pill_w // 2
-    pill_top = pointer_tip_y + 135 * scale
+    pill_top = pointer_tip_y + 125 * scale
     pill_right = pill_left + pill_w
     pill_bottom = pill_top + pill_h
     draw.rounded_rectangle(
@@ -154,20 +154,32 @@ def draw_poster_shapes(width: int, height: int) -> tuple[Image.Image, tuple[int,
         fill=BRAND_BLUE,
     )
 
-    # Fit "Scan me!" text cleanly inside the pill
-    font_size = 275 * scale
-    font = load_condensed_bold_font(font_size)
-    label = "Scan me!"
+    # Fit "Scan Me for product catalogue" cleanly on two balanced lines inside the pill
+    line1 = "Scan Me"
+    line2 = "for product catalogue"
     max_text_w = pill_w - 180 * scale
-    while font_size > 40:
-        bbox = draw.textbbox((0, 0), label, font=font)
-        if (bbox[2] - bbox[0]) <= max_text_w:
+
+    font1_size = 195 * scale
+    font1 = load_condensed_bold_font(font1_size)
+    while font1_size > 40:
+        bbox1 = draw.textbbox((0, 0), line1, font=font1)
+        if (bbox1[2] - bbox1[0]) <= max_text_w:
             break
-        font_size -= 8 * scale
-        font = load_condensed_bold_font(font_size)
+        font1_size -= 6 * scale
+        font1 = load_condensed_bold_font(font1_size)
+
+    font2_size = 135 * scale
+    font2 = load_condensed_bold_font(font2_size)
+    while font2_size > 40:
+        bbox2 = draw.textbbox((0, 0), line2, font=font2)
+        if (bbox2[2] - bbox2[0]) <= max_text_w:
+            break
+        font2_size -= 6 * scale
+        font2 = load_condensed_bold_font(font2_size)
 
     pill_cy = (pill_top + pill_bottom) // 2
-    draw.text((cx, pill_cy), label, font=font, fill=WHITE, anchor="mm")
+    draw.text((cx, pill_cy - 88 * scale), line1, font=font1, fill=WHITE, anchor="mm")
+    draw.text((cx, pill_cy + 92 * scale), line2, font=font2, fill=WHITE, anchor="mm")
 
     poster = canvas.resize((width, height), resample=Image.Resampling.LANCZOS)
     inner_center_x = width // 2
